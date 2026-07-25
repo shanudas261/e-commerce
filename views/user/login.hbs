@@ -1,0 +1,52 @@
+<div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="card shadow p-4" style="max-width:400px; width:100%;">
+        <h2 class="text-center mb-4">Login</h2>
+
+        {{#if loginErr}}
+        <p class="err">Invalid User name or Password</p>
+        {{/if}}
+
+        <form action="/login" method="POST">
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input
+                    type="email"
+                    name="email"
+                    class="form-control"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    class="form-control"
+                    placeholder="Enter your password"
+                    required
+                >
+            </div>
+
+            <div class="form-check mb-3">
+                <input
+                    type="checkbox"
+                    class="form-check-input"
+                    id="remember"
+                >
+                <label class="form-check-label" for="remember">
+                    Remember me
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                Login
+            </button>
+
+            <div class="text-center mt-3">
+                <a href="/signup">Create an account</a>
+            </div>
+        </form>
+    </div>
+</div>

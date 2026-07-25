@@ -1,0 +1,103 @@
+<section>
+    <div class="container">
+        <table class="table mt-5">
+            <thead>
+                <tr>
+                    <th scope="col">Items</th>
+                    <th scope="col">Title</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Quantity</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {{#each products}}
+                <tr id="row-{{this.product._id}}">
+                    <td>
+                        <img src="/product-images/{{this.product._id}}.jpg" alt="" style="width:70px;height:70px">
+                    </td>
+
+                    <td>{{this.product.name}}</td>
+                    <td>Rs.{{this.product.price}}</td>
+
+                    <td>
+                        <button class="cart-item-count mr-3"
+                            onclick="changeQuantity('{{this._id}}','{{this.product._id}}','{{this.quantity}}','{{../user._id}}','-1')">-</button>
+                        <span id="quantity-{{this.product._id}}">{{this.quantity}}</span> <button
+                            class="cart-item-count ml-3"
+                            onclick="changeQuantity('{{this._id}}','{{this.product._id}}','{{this.quantity}}','{{../user._id}}','1')">+</button>
+                    </td>
+
+
+                    <td>
+                        <a onclick="removeCartProduct('{{this.product._id}}')" class="btn btn-danger">Remove</a>
+                    </td>
+                </tr>
+                {{/each}}
+            </tbody>
+
+        </table>
+        <hr>
+
+        <div class="d-flex justify-content-end align-items-center mt-3">
+            <div class="text-end">
+                <h4>Total: <span id="total-price" class="text-success">Rs.{{total}}</span></h4>
+
+                <a href="/place-order" class="btn btn-success mt-2">
+                    Place Order
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script>
+    function changeQuantity(cartId, productId, quantity,userId, count) {
+
+        console.log(userId)
+        $.ajax({
+            url: '/change-product-quantity',
+            method: 'post',
+            data: {
+                cart: cartId,
+                product: productId,
+                quantity: quantity,
+                user:userId,
+                count: count
+
+            },
+            success: (response) => {
+                
+                if (response.removeProduct) {
+                    $('#row-' + productId).remove()
+                } else {
+                    let quantity = parseInt($('#quantity-' + productId).html())
+                    quantity = quantity + parseInt(count)
+                    $('#quantity-' + productId).html(quantity)
+
+                    //change total price
+
+                    document.getElementById('total-price').innerHTML='Rs.'+response.total
+                }
+            }
+        });
+    }
+
+    function removeCartProduct(productId) {
+        $.ajax({
+            url: '/remove-cart-product',
+            method: 'post',
+            data: {
+                productId: productId
+            },
+            success: (response) => {
+                if (response.status1) {
+                    $('#row-' + productId).remove()
+                }
+            }
+        }
+        )
+    }
+</script>
