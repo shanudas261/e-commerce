@@ -5,7 +5,7 @@ var userHelpers=require('../helpers/user-helper');
 const session = require('express-session');
 
 const loginCheck=(req,res,next)=>{
-  if (req.session.loggedIn){
+  if (req.session.user.loggedIn){
     next()
   }else{
     res.redirect('/login')
@@ -29,11 +29,11 @@ router.get('/', async function(req, res, next) {
 
 router.get('/login',(req,res)=>{
   res.set('Cache-Control', 'no-store');
-  if (req.session.loggedIn){
+  if (req.session.user){
     res.redirect('/')
   }else{
-    res.render('user/login',{'loginErr':req.session.loginErr})
-    req.session.loginErr=false
+    res.render('user/login',{'loginErr':req.session.userloginErr})
+    req.session.userloginErr=false
   }
   
   
@@ -45,9 +45,9 @@ router.get('/signup',(req,res)=>{
 
 router.post('/signup',(req,res)=>{
   userHelpers.getSignup(req.body).then((data)=>{
-    req.session.loggedIn=true
-
+  
     req.session.user=req.body
+    req.session.user.loggedIn=true
     res.redirect('/')
   })
 })
@@ -55,8 +55,9 @@ router.post('/signup',(req,res)=>{
 router.post('/login',(req,res)=>{
   userHelpers.doLogin(req.body).then((resposne)=>{
     if (resposne.status){
-      req.session.loggedIn=true
       req.session.user=resposne.user
+      req.session.user.loggedIn=true
+      
       res.redirect('/')
     }else{
       req.session.loginErr=true
@@ -66,7 +67,8 @@ router.post('/login',(req,res)=>{
 })
 
 router.get('/logout',(req,res)=>{
-  req.session.destroy()
+  req.session.user=null
+  req.session.user.loggedIn=false
   res.redirect('/')
 })
 

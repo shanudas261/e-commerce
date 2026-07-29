@@ -1,0 +1,62 @@
+<section class="container mt-5">
+    <h2 class="mb-4">All Orders</h2>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover table-striped align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>No</th>
+                    <th>Date</th>
+                    <th>Customer</th>
+                    <th>Mobile</th>
+                    <th>Address</th>
+                    <th>Pincode</th>
+                    <th>Payment</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                    <th>Products</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {{#each orders}}
+                <tr>
+                    <td>{{@index}}</td>
+                    <td>{{this.date}}</td>
+
+                    <td>{{this.deliveryDetails.name}}</td>
+
+                    <td>{{this.deliveryDetails.mobile}}</td>
+
+                    <td>{{this.deliveryDetails.adress}}</td>
+
+                    <td>{{this.deliveryDetails.pincode}}</td>
+
+                    <td>
+                        {{this.paymentMethod}}
+                    </td>
+
+                    <td>
+                        ₹{{this.totalPrice}}
+                    </td>
+
+                    <td>
+                        {{this.status}}
+                    </td>
+
+                    <td>
+                        <a href="/admin/view-order-products/{{this._id}}"
+                            class="btn btn-primary btn-sm">
+                            View Products
+                        </a>
+                    </td>
+                </tr>
+                {{/each}}
+
+            </tbody>
+
+        </table>
+    </div>
+</section>

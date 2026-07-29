@@ -1,0 +1,75 @@
+<section class="container mt-5">
+    <h2 class="mb-4">All Users</h2>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover table-striped align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Mobile</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {{#each users}}
+                <tr id="row-{{this._id}}">
+                    <td class="row-index">{{@index}}</td>
+
+                    <td>{{this.name}}</td>
+
+                    <td>{{this.email}}</td>
+
+                    <td>{{this.mobile}}</td>
+
+                    <td>
+                        <a href="/admin/view-user/{{this._id}}" class="btn btn-info btn-sm">
+                            View
+                        </a>
+
+                        <a href="/admin/edit-user/{{this._id}}" class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <a class="btn btn-danger btn-sm" onclick="deleteUser('{{this._id}}')">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+                {{/each}}
+
+            </tbody>
+
+        </table>
+    </div>
+</section>
+
+<script>
+function deleteUser(userId) {
+    console.log("function called");
+
+    $.ajax({
+        url: '/admin/delete-user',
+        method: 'POST',
+        data: {
+            userId: userId
+        },
+        success: function(response) {
+            if(response.status){
+                //delete user row
+                $('#row-'+userId).remove()
+                $('.row-index').each(function(index){
+                    $(this).text(index+1)
+                })
+
+            }else{
+                alert('user is not deleted')
+            }
+        }
+    });
+}
+</script>
