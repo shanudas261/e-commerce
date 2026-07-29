@@ -11,12 +11,17 @@ module.exports = {
         callback(data.insertedId);
       });
   },
-  getAllProducts: () => {
+  getAllProducts: (search) => {
     return new Promise(async (res, rej) => {
       let products = await db
         .get()
         .collection(collections.PRODUCT_COLLECTIONS)
-        .find()
+        .find({
+          name: {
+            $regex: search,
+            $options: "i",
+          },
+        })
         .toArray();
       res(products);
     });

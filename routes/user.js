@@ -16,13 +16,15 @@ const loginCheck=(req,res,next)=>{
 router.get('/', async function(req, res, next) {
   let cartCount=null
 
+  let search=req.query.search || ''
+  console.log(search)
   if(req.session.user){
     cartCount=await userHelpers.getCartCount(req.session.user._id)
   }
   
-  productHelpers.getAllProducts().then((products)=>{
+  productHelpers.getAllProducts(search).then((products)=>{
       let user=req.session.user
-      res.render('user/view-products',{admin:false,products,user,cartCount});
+      res.render('user/view-products',{admin:false,products,user,cartCount,searching:true});
     })
   
 });

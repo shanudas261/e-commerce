@@ -5,13 +5,15 @@
                 Add Product
             </a>
         </div>
-        <table class="table mt-5">
+        <table id="productsTable" class="table table-bordered table-hover mt-5">
             <thead>
                 <tr>
                     <th scope="col">No</th>
                     <th scope="col">Name</th>
                     <th scope="col">Author</th>
                     <th scope="col">Discription</th>
+                    <th>Image</th>
+                    <th>Action</th>
                 </tr>
             </thead>
             <tbody>
@@ -24,7 +26,8 @@
                     <td><img style="width: 50px; height: 50px;" src="/product-images/{{this._id}}.jpg" alt=""></td>
                     <td>
                         <a href="/admin/edit/{{this._id}}" class="btn btn-primary">Edit</a>
-                        <a href="/admin/delete/{{this._id}}" class="btn btn-danger" onclick="return confirm('Do you want to delete {{this.name}} ?')">Delete</a>
+                        <a href="/admin/delete/{{this._id}}" class="btn btn-danger"
+                            onclick="return confirm('Do you want to delete {{this.name}} ?')">Delete</a>
                     </td>
 
                 </tr>
@@ -34,3 +37,15 @@
         </table>
     </div>
 </section>
+
+<script>
+    $(document).ready(function () {
+        $('#productsTable').DataTable({
+            pageLength: 5,
+            lengthMenu: [5, 10, 25, 50],
+            ordering: true,
+            searching: true,
+            info: true
+        });
+    });
+</script>
